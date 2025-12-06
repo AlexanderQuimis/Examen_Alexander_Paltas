@@ -1,36 +1,37 @@
 package mvc.view;
+
 import java.util.Scanner;
 import mvc.model.Tablero;
 import mvc.model.Celda;
+
 public class VistaConsola {
 
     private Scanner scanner = new Scanner(System.in);
 
+    private void limpiarBuffer() {
+        if (scanner.hasNextLine()) scanner.nextLine();
+    }
+
     public void mostrarMenu() {
         System.out.println("===== BUSCAMINAS =====");
-        System.out.println("1. Iniciar juego");
-        System.out.println("2. Cambiar dificultad");
-        System.out.println("3. Salir");
+        System.out.println("1. Iniciar nuevo juego");
+        System.out.println("2. Cargar partida");
+        System.out.println("3. Guardar partida");
+        System.out.println("5. Salir");
     }
 
     public int pedirOpcion() {
         System.out.print("Selecciona una opción: ");
-        return scanner.nextInt();
+        int op = scanner.nextInt();
+        limpiarBuffer();
+        return op;
     }
 
     public void mostrarMensaje(String msg) {
         System.out.println(msg);
     }
 
-    public int pedirDificultad() {
-        System.out.println("===== DIFICULTAD =====");
-        System.out.println("1. Fácil (8x8)");
-        System.out.println("2. Medio (12x12)");
-        System.out.println("3. Difícil (16x16)");
-        System.out.print("Opción: ");
-        return scanner.nextInt();
-    }
-    
+
     public void mostrarTablero(Tablero t) {
         System.out.println("\n   TABLERO");
 
@@ -57,19 +58,27 @@ public class VistaConsola {
 
     public int pedirFila() {
         System.out.print("Fila: ");
-        return scanner.nextInt();
+        int fila = scanner.nextInt();
+        limpiarBuffer();
+        return fila;
     }
 
     public int pedirColumna() {
         System.out.print("Columna: ");
-        return scanner.nextInt();
+        int col = scanner.nextInt();
+        limpiarBuffer();
+        return col;
     }
 
     public int pedirOpcionjuego() {
-        System.out.print("1. Revelar");
-        System.out.print("2. Marcar");
+        System.out.println("===== ACCIÓN =====");
+        System.out.println("1. Revelar");
+        System.out.println("2. Marcar");
         System.out.print("Opción: ");
-        return scanner.nextInt();
+
+        int op = scanner.nextInt();
+        limpiarBuffer();
+        return op;
     }
 
     public void mensaje(String m) {
